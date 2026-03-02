@@ -19,14 +19,19 @@ class Article1Repository extends ServiceEntityRepository
     /**
      * @return Article1[]
      */
-    public function search(string $query): array
+    public function search(string $query, ?int $categoryId = null): array
     {
-        return $this->createQueryBuilder('a')
-            ->where('a.name LIKE :q OR a.content LIKE :q')
+        $qb = $this->createQueryBuilder('a')
+            ->where('a.name LIKE :q')
             ->setParameter('q', '%' . $query . '%')
-            ->orderBy('a.id', 'DESC')
-            ->getQuery()
-            ->getResult();
+            ->orderBy('a.id', 'DESC');
+
+        if ($categoryId) {
+            $qb->andWhere('a.category = :cat')
+               ->setParameter('cat', $categoryId);
+        }
+
+        return $qb->getQuery()->getResult();
     }
 
     //    /**

@@ -4,7 +4,22 @@
 
 {% block body %}
 <div class="container mt-4">
-    <h1 class="mb-4">Articles</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Articles</h1>
+        <form class="d-flex align-items-center gap-2" action="{{ path('app_blog') }}" method="get">
+            <select name="category" class="form-select" onchange="this.form.submit()">
+                <option value="">-- Toutes les catégories --</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if selectedCategory == category.id %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+            {% if selectedCategory %}
+                <a href="{{ path('app_blog') }}" class="btn btn-outline-secondary btn-sm text-nowrap">Réinitialiser</a>
+            {% endif %}
+        </form>
+    </div>
     <div class="row row-cols-1 row-cols-md-2 g-4">
         {% for article in articles %}
         <div class="col">

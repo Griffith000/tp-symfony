@@ -1,10 +1,31 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Recherche : {{ q }}{% endblock %}
+{% block title %}Recherche{% endblock %}
 
 {% block body %}
 <div class="container mt-4">
-    <h1 class="mb-1">Résultats pour <em>« {{ q }} »</em></h1>
+
+    <form class="row g-2 align-items-end mb-4" action="{{ path('blog_search') }}" method="get">
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Titre</label>
+            <input type="search" name="q" class="form-control" placeholder="Rechercher un article..." value="{{ q }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-semibold">Catégorie</label>
+            <select name="category" class="form-select">
+                <option value="">-- Toutes les catégories --</option>
+                {% for category in categories %}
+                    <option value="{{ category.id }}" {% if selectedCategory == category.id %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+        </div>
+    </form>
+
     <p class="text-muted mb-4">{{ articles|length }} article(s) trouvé(s)</p>
 
     {% if articles is empty %}

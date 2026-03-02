@@ -8,20 +8,22 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Article1;
 use App\Repository\Article1Repository;
+use App\Repository\CategoryRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 final class BlogController extends AbstractController
 {
     #[Route("/blog", name: "app_blog")]
-    public function index(Article1Repository $repo): Response
+    public function index(Request $request, Article1Repository $repo, CategoryRepository $categoryRepo): Response
     {
-        $articles=$repo->findAll();
-        return $this->render('blog/index.html.twig', ['controller_name' =>
-        'BlogController','articles'=>$articles,]);
-        // return $this->render("blog/index.html.twig", [
-        //     "controller_name" => "Issat Sousse",
-        //     "value" => "Nigger",
-        // ]);
+        $categoryId = $request->query->getInt('category') ?: null;
+        $articles = $categoryId ? $repo->search('', $categoryId) : $repo->findAll();
+
+        return $this->render('blog/index.html.twig', [
+            'articles' => $articles,
+            'categories' => $categoryRepo->findAll(),
+            'selectedCategory' => $categoryId,
+        ]);
     }
     // #[Route("/", name: "home")]
     // public function home()
@@ -34,14 +36,17 @@ final class BlogController extends AbstractController
     //     return $this->render("blog/show.html.twig", parameters: ["id" => $id]);
     // }
     #[Route('/blog/search', name: 'blog_search')]
-    public function search(Request $request, Article1Repository $repo): Response
+    public function search(Request $request, Article1Repository $repo, CategoryRepository $categoryRepo): Response
     {
         $q = $request->query->get('q', '');
-        $articles = $q ? $repo->search($q) : [];
+        $categoryId = $request->query->getInt('category') ?: null;
+        $articles = ($q || $categoryId) ? $repo->search($q, $categoryId) : [];
 
         return $this->render('blog/search.html.twig', [
             'articles' => $articles,
             'q' => $q,
+            'categories' => $categoryRepo->findAll(),
+            'selectedCategory' => $categoryId,
         ]);
     }
 
