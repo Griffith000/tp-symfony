@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel article{% endblock %}
+
+{% block body %}
+<div class="container mt-4" style="max-width:720px">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Nouvel article</h1>
+        <a href="{{ path('app_article1_index') }}" class="btn btn-outline-secondary btn-sm">&larr; Retour</a>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            {{ include('article1/_form.html.twig') }}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Articles{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Articles</h1>
+        <a href="{{ path('app_article1_new') }}" class="btn btn-primary">+ Nouvel article</a>
+    </div>
+
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for article1 in article1s %}
+            <tr>
+                <td class="text-muted">{{ article1.id }}</td>
+                <td class="fw-semibold">{{ article1.name }}</td>
+                <td>
+                    {% if article1.category %}
+                        <span class="badge bg-primary">{{ article1.category.name }}</span>
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if article1.imageUrl %}
+                        <img src="{{ article1.imageUrl }}" alt="" style="height:40px;width:60px;object-fit:cover;border-radius:4px;">
+                    {% else %}
+                        <span class="text-muted">—</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_article1_show', {'id': article1.id}) }}" class="btn btn-sm btn-outline-secondary">Voir</a>
+                    <a href="{{ path('app_article1_edit', {'id': article1.id}) }}" class="btn btn-sm btn-outline-primary">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5" class="text-center text-muted">Aucun article.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

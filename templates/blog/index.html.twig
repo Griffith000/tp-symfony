@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Blog{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1 class="mb-4">Articles</h1>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for article in articles %}
+        <div class="col">
+            <div class="card h-100">
+                {% if article.imageUrl %}
+                    <img src="{{ article.imageUrl }}" class="card-img-top" alt="{{ article.name }}" style="height: 200px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title mb-0">
+                            <a href="{{ path('blog_show', {'id': article.id}) }}" class="text-decoration-none">
+                                {{ article.name }}
+                            </a>
+                        </h5>
+                        {% if article.category %}
+                            <span class="badge bg-primary ms-2">{{ article.category.name }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="card-text text-muted">{{ article.content | slice(0, 100) }}...</p>
+                </div>
+                <div class="card-footer text-muted d-flex justify-content-between">
+                    <small>{{ article.comments | length }} commentaire(s)</small>
+                    <a href="{{ path('blog_show', {'id': article.id}) }}" class="btn btn-sm btn-outline-primary">Lire</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+            <p class="text-muted">Aucun article pour le moment.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

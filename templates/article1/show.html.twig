@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article1.name }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4" style="max-width:720px">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>{{ article1.name }}</h1>
+        <a href="{{ path('app_article1_index') }}" class="btn btn-outline-secondary btn-sm">&larr; Retour</a>
+    </div>
+    <div class="card mb-3">
+        {% if article1.imageUrl %}
+            <img src="{{ article1.imageUrl }}" class="card-img-top" alt="{{ article1.name }}" style="max-height:300px;object-fit:cover;">
+        {% endif %}
+        <div class="card-body">
+            {% if article1.category %}
+                <span class="badge bg-primary mb-2">{{ article1.category.name }}</span>
+            {% endif %}
+            <p class="card-text">{{ article1.content }}</p>
+        </div>
+    </div>
+    <div class="d-flex gap-2 justify-content-end">
+        <a href="{{ path('app_article1_edit', {'id': article1.id}) }}" class="btn btn-primary">Modifier</a>
+        {{ include('article1/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}
